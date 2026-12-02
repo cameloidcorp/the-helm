@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wheel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c0c0d">
+<style>
+:root{color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:#0c0c0d;color:#f3f1ec;font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:160px;height:160px}
+h1{font:700 40px/1.1 Georgia,serif;margin:18px 0 8px;letter-spacing:-.02em}
+p{color:#a19f9a;margin:0 0 22px;max-width:340px}
+.go{display:inline-block;background:#f3f1ec;color:#0c0c0d;font-weight:700;border:0;border-radius:14px;padding:14px 26px;font-size:17px;text-decoration:none;min-height:48px}
+small{display:block;margin-top:18px;color:#a19f9a;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="The Wheel icon">
+  <h1>The Wheel</h1>
+  <p id="msg">Install The Wheel on your home screen, then open it from there.</p>
+  <button class="go" id="install" hidden>Install The Wheel</button>
+  <a class="go" id="open" href="https://claude.ai/artifact/RnRB9DGP26dNzmDMDPHHhR">Open The Wheel</a>
+  <small id="hint">In Chrome: tap ⋮ then <b>Install app</b> (or <b>Add to Home screen</b>).</small>
+</main>
+<script>
+{
+  const APP = 'https://claude.ai/artifact/RnRB9DGP26dNzmDMDPHHhR';
+  const standalone = matchMedia('(display-mode: standalone)').matches || new URLSearchParams(location.search).get('launch') === 'app';
+  if (standalone) { document.getElementById('msg').textContent = 'Opening your feed…'; location.replace(APP); }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  let deferred = null;
+  const btn = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; document.getElementById('hint').hidden = true; });
+  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null; btn.hidden = true; if (r.outcome === 'accepted') document.getElementById('msg').textContent = 'Installed. Open The Wheel from your home screen.'; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+}
+</script>
+</body>
+</html>
