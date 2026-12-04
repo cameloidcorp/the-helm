@@ -1,6 +1,6 @@
 {
-  "name": "The Wheel",
-  "short_name": "The Wheel",
+  "name": "The Helm",
+  "short_name": "The Helm",
   "description": "Your six papers as one swipeable feed of news clips.",
   "start_url": "./?launch=app",
   "scope": "./",

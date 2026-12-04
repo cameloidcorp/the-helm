@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Wheel</title>
+<title>The Helm</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -21,11 +21,11 @@ small{display:block;margin-top:18px;color:#a19f9a;font-size:14px}
 </head>
 <body>
 <main>
-  <img src="icon-512.png" alt="The Wheel icon">
-  <h1>The Wheel</h1>
-  <p id="msg">Install The Wheel on your home screen, then open it from there.</p>
-  <button class="go" id="install" hidden>Install The Wheel</button>
-  <a class="go" id="open" href="https://claude.ai/artifact/RnRB9DGP26dNzmDMDPHHhR">Open The Wheel</a>
+  <img src="icon-512.png" alt="The Helm icon">
+  <h1>The Helm</h1>
+  <p id="msg">Install The Helm on your home screen, then open it from there.</p>
+  <button class="go" id="install" hidden>Install The Helm</button>
+  <a class="go" id="open" href="https://claude.ai/artifact/RnRB9DGP26dNzmDMDPHHhR">Open The Helm</a>
   <small id="hint">In Chrome: tap ⋮ then <b>Install app</b> (or <b>Add to Home screen</b>).</small>
 </main>
 <script>
@@ -37,7 +37,7 @@ small{display:block;margin-top:18px;color:#a19f9a;font-size:14px}
   let deferred = null;
   const btn = document.getElementById('install');
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; document.getElementById('hint').hidden = true; });
-  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null; btn.hidden = true; if (r.outcome === 'accepted') document.getElementById('msg').textContent = 'Installed. Open The Wheel from your home screen.'; });
+  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null; btn.hidden = true; if (r.outcome === 'accepted') document.getElementById('msg').textContent = 'Installed. Open The Helm from your home screen.'; });
   window.addEventListener('appinstalled', () => { btn.hidden = true; });
 }
 </script>
